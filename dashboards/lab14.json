@@ -2,7 +2,7 @@
   "uid": "lab14-red",
   "title": "lab14 \u2014 RED",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "5s",
   "time": {
     "from": "now-15m",
@@ -139,6 +139,34 @@
         {
           "refId": "A",
           "expr": "{service=\"lab14-app\"} | json | level=\"ERROR\""
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "p95 by route",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (route, le) (rate(http_request_duration_seconds_bucket{job=\"lab14-app\"}[1m])))",
+          "legendFormat": "{{route}}"
         }
       ]
     }
