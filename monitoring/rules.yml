@@ -25,7 +25,7 @@ groups:
           runbook_url: "https://github.com/Aibolll/lab14-observability/blob/main/runbooks/app-down.md"
 
       - alert: HighErrorRate
-        expr: job:http_errors:ratio_rate1m{job="lab14-app"} > 0.05
+        expr: job:http_errors:ratio_rate1m{job="lab14-app"} > 0.02 and job:http_requests:rate1m > 0.5
         for: 1m
         labels:
           severity: page
